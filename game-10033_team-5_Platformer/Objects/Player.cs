@@ -24,6 +24,10 @@ namespace MohawkGame2D
         }
         public void Update(float deltaTime) // runs every frame
         {
+            if (PlayerControls.Get_Jump())
+            {
+                Jump();
+            }
             FixedUpdate(deltaTime);
 
             // Draw after moving so the rectangle matches the new position
@@ -37,6 +41,22 @@ namespace MohawkGame2D
         // Physics calculations
         void FixedUpdate(float deltaTime)
         {
+            Vector2 playerSize = new Vector2(SIZE, SIZE);
+
+            // Horizontal: move, then push out of any wall we ran into
+            Apply_Move(deltaTime);
+            if (_game != null)
+            {
+                foreach (Walls wall in _game.Get_Walls())
+                {
+                    if (wall.is_touching(position, playerSize))
+                    {
+                        if (vel.X > 0) position.X = wall.position.X - SIZE;               // hit left side
+                        else if (vel.X < 0) position.X = wall.position.X + wall.size.X;   // hit right side
+                        vel.X = 0;
+                    }
+                }
+            }
             Apply_Grav(deltaTime);
 
             // Update player position
@@ -61,6 +81,24 @@ namespace MohawkGame2D
                 vel.Y = 0;
             }
         }
+        void Apply_Move(float deltaTime)
+        {
+            float move_input = PlayerControls.Get_Dir();
+            if (move_input != 0)
+            {
+                vel.X += move_input * x_accel * deltaTime;
+                vel.X = Math.Clamp(vel.X, -MAX_X_FORCE, MAX_X_FORCE);
+            }
+            else
+            {
+                // Slow down towards 0 without overshooting
+                float slow = x_deccel * deltaTime;
+                if (Math.Abs(vel.X) <= slow) vel.X = 0;
+                else vel.X -= Math.Sign(vel.X) * slow;
+            }
+            position.X += vel.X * deltaTime;
+        }
+
         public void Jump()
         {
             if (Is_Grounded())
