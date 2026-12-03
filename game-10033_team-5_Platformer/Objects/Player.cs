@@ -82,6 +82,14 @@ namespace MohawkGame2D
                         vel.Y = 0;
                     }
                 }
+                // Touching any spike sends the player back to spawn
+                foreach (Spike spike in _game.Get_Spikes())
+                {
+                    if (Collision.Is_Touching_Triangle(position, playerSize, spike.p1, spike.p2, spike.p3))
+                    {
+                        Respawn();
+                    }
+                }
             }
         }
         void Apply_Grav(float deltaTime)
@@ -119,6 +127,11 @@ namespace MohawkGame2D
         public bool Is_Grounded()
         {
             return isGrounded;
+        }
+        public void Respawn()
+        {
+            position = spawn_pos;
+            vel = Vector2.Zero;
         }
     }
 }

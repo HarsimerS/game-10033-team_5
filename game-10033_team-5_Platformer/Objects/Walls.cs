@@ -25,8 +25,7 @@ namespace MohawkGame2D
         }
         public bool is_touching(Vector2 player_pos, Vector2 player_size)
         {
-            return player_pos.X < position.X + size.X && player_pos.X + player_size.X > position.X &&
-                   player_pos.Y < position.Y + size.Y && player_pos.Y + player_size.Y > position.Y;
+            return Collision.Is_Touching_Rect(player_pos, player_size, position, size);
         }
     }
 }
