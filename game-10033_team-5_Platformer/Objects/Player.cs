@@ -5,6 +5,7 @@ namespace MohawkGame2D
 {
     public class Player(Vector2 _spawn_pos)
     {
+        private Game? _game;
         Vector2 spawn_pos = _spawn_pos;
         Vector2 position = new Vector2(0f, 0f); // The current position of player on the map
         const float SIZE = 10f; // Size of player box
@@ -14,11 +15,12 @@ namespace MohawkGame2D
         public float x_deccel = 1600f; // How fast the player slows down without input
         public float grav_accel = 900f; // How fast the player falls in the air
         public float jump_force = 350f;
-        public float ground_y = 300f; // Temporary floor until collision is added
+        bool isGrounded = false;
         public Vector2 vel = new Vector2(0f, 0f); // The current velocity of the player
 
-        public void Setup()
+        public void Setup(Game game_reference)
         {
+            _game = game_reference;
             position = spawn_pos;
             vel = Vector2.Zero;
         }
@@ -35,8 +37,8 @@ namespace MohawkGame2D
             Draw.Rectangle(position.X, position.Y, SIZE, SIZE);
 
             // Temporary floor line
-            Draw.LineColor = Color.White;
-            Draw.Line(0, ground_y + SIZE, Window.Width, ground_y + SIZE);
+            //Draw.LineColor = Color.White;
+            //Draw.Line(0, ground_y + SIZE, Window.Width, ground_y + SIZE);
         }
         // Physics calculations
         void FixedUpdate(float deltaTime)
@@ -59,27 +61,32 @@ namespace MohawkGame2D
             }
             Apply_Grav(deltaTime);
 
-            // Update player position
-            position += vel * deltaTime;
-
-            // Stop at the floor
-            if (position.Y > ground_y)
+            if (_game != null)
             {
-                position.Y = ground_y;
-                vel.Y = 0;
+                Vector2 playerSize = new Vector2(SIZE, SIZE);
+                foreach (Walls wall in _game.Get_Walls())
+                {
+                    if (wall.is_touching(position, playerSize))
+                    {
+                        if (vel.Y > 0) // Falling onto top of wall/floor
+                        {
+                            position.Y = wall.position.Y - SIZE;
+                            isGrounded = true;
+                        }
+                        else if (vel.Y < 0) // Hitting bottom of wall (ceiling)
+                        {
+                            position.Y = wall.position.Y + wall.size.Y;
+                        }
+                        vel.Y = 0;
+                    }
+                }
             }
         }
         void Apply_Grav(float deltaTime)
         {
-            if (!Is_Grounded())
-            {
-                vel.Y += grav_accel * deltaTime;
-                vel.Y = Math.Min(vel.Y, MAX_Y_FORCE); // Clamp falling speed
-            }
-            else if (vel.Y > 0)
-            {
-                vel.Y = 0;
-            }
+            vel.Y = Math.Min(vel.Y + grav_accel * deltaTime, MAX_Y_FORCE);
+            position.Y += vel.Y * deltaTime;
+            isGrounded = false;
         }
         void Apply_Move(float deltaTime)
         {
@@ -101,14 +108,15 @@ namespace MohawkGame2D
 
         public void Jump()
         {
-            if (Is_Grounded())
+            if (isGrounded)
             {
                 vel.Y = -jump_force;
+                isGrounded = false;
             }
         }
         public bool Is_Grounded()
         {
-            return position.Y >= ground_y; // Replace with real collision later
+            return isGrounded;
         }
     }
 }
