@@ -82,6 +82,24 @@ namespace MohawkGame2D
                         vel.Y = 0;
                     }
                 }
+                foreach (Platform platforms in _game.Get_Platforms())
+                {
+                    if (platforms.is_touching(position, playerSize))
+                    {
+                        if (vel.Y > 0)
+                        {
+                            position.Y = platforms.position.Y - SIZE;
+                            isGrounded = true;
+                        }
+                        else if (vel.Y < 0)
+                        {
+                            position.Y = platforms.position.Y - SIZE;
+                        }
+                        vel.Y = 0;
+                    }
+                }
+
+
                 // Touching any spike sends the player back to spawn
                 foreach (Spike spike in _game.Get_Spikes())
                 {

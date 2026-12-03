@@ -10,6 +10,11 @@ namespace MohawkGame2D
         // Spawn position of the player once game starts
         Player player = new Player(new Vector2(320, 180));
 
+        Platform[] platforms =
+        {
+            // start-pos, end-pos, speed, size
+            new Platform(new Vector2(0, 280), new Vector2(300, 280), 120f, new Vector2(70, 10)),
+        };
         Spike[] spikes =
         {
             // point1, point2, point3, color
@@ -45,6 +50,11 @@ namespace MohawkGame2D
                 spikes[i].Update();
             }
 
+            for (int i = 0; i < platforms.Length; i++)
+            {
+                platforms[i].Update(Time.DeltaTime);
+            }
+
             player.Update(Time.DeltaTime);
         }
         public Array Get_Walls()
@@ -54,6 +64,10 @@ namespace MohawkGame2D
         public Array Get_Spikes()
         {
             return spikes;
+        }
+        public Array Get_Platforms()
+        {
+            return platforms;
         }
     }
 

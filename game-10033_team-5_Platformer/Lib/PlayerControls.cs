@@ -16,7 +16,7 @@ namespace MohawkGame2D
         }
         public static bool Hold_Space()
         {
-            return Input.IsKeyboardKeyDown(KeyboardKey.Space);
+            return Input.IsKeyboardKeyDown(KeyboardKey.Space) || Input.IsKeyboardKeyDown(KeyboardKey.W);
         }
         public static bool Get_FastFall()
         {
