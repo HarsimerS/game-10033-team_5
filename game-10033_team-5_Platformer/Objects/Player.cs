@@ -13,7 +13,7 @@ namespace MohawkGame2D
         const float MAX_X_FORCE = 200f; // The max horizontal speed (pixels per second)
         public float x_accel = 1200f; // How fast the player speeds up with input
         public float x_deccel = 1600f; // How fast the player slows down without input
-        public float grav_accel = 900f; // How fast the player falls in the air
+        public float grav_accel = 1200f; // How fast the player falls in the air
         public float jump_force = 350f;
         bool isGrounded = false;
         public Vector2 vel = new Vector2(0f, 0f); // The current velocity of the player
@@ -35,17 +35,11 @@ namespace MohawkGame2D
             // Draw after moving so the rectangle matches the new position
             Draw.FillColor = Color.White;
             Draw.Rectangle(position.X, position.Y, SIZE, SIZE);
-
-            // Temporary floor line
-            //Draw.LineColor = Color.White;
-            //Draw.Line(0, ground_y + SIZE, Window.Width, ground_y + SIZE);
         }
         // Physics calculations
         void FixedUpdate(float deltaTime)
         {
             Vector2 playerSize = new Vector2(SIZE, SIZE);
-
-            // Horizontal: move, then push out of any wall we ran into
             Apply_Move(deltaTime);
             if (_game != null)
             {
@@ -53,27 +47,35 @@ namespace MohawkGame2D
                 {
                     if (wall.is_touching(position, playerSize))
                     {
-                        if (vel.X > 0) position.X = wall.position.X - SIZE;               // hit left side
-                        else if (vel.X < 0) position.X = wall.position.X + wall.size.X;   // hit right side
+                        if (vel.X > 0) position.X = wall.position.X - SIZE;
+                        else if (vel.X < 0) position.X = wall.position.X + wall.size.X;
                         vel.X = 0;
                     }
                 }
             }
+            // Tracks if the space bar is held while jumping, and if not, cuts the y-momentum to
+            // give the feeling of a short hop
+            if (!PlayerControls.Hold_Space() && isGrounded == false && vel.Y < 0)
+            {
+                float current_y = vel.Y;
+                float new_y = current_y / 5f;
+                vel.Y = new_y;
+            }
+
             Apply_Grav(deltaTime);
 
             if (_game != null)
             {
-                Vector2 playerSize = new Vector2(SIZE, SIZE);
                 foreach (Walls wall in _game.Get_Walls())
                 {
                     if (wall.is_touching(position, playerSize))
                     {
-                        if (vel.Y > 0) // Falling onto top of wall/floor
+                        if (vel.Y > 0) // Falling onto top of floor
                         {
                             position.Y = wall.position.Y - SIZE;
                             isGrounded = true;
                         }
-                        else if (vel.Y < 0) // Hitting bottom of wall (ceiling)
+                        else if (vel.Y < 0) // Hitting bottom of wall
                         {
                             position.Y = wall.position.Y + wall.size.Y;
                         }
