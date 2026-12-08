@@ -17,8 +17,19 @@ namespace MohawkGame2D
         public float ground_y = 300f; // Temporary floor until collision is added
         public Vector2 vel = new Vector2(0f, 0f); // The current velocity of the player
 
+        Animation? idle_anim;
+        Animation? run_anim;
+        Animation? jump_anim;
+        Animation? current_anim;
+
         public void Setup()
         {
+            // path, frame count, frame width, frame height, frames per second
+            idle_anim = new Animation("Assets/Textures/mini_idle.png", 1, 16, 16, 6);
+            run_anim = new Animation("Assets/Textures/mini_run.png", 4, 16, 16, 6);
+            jump_anim = new Animation("Assets/Textures/mini_jump.png", 1, 16, 16, 6);
+            current_anim = idle_anim;
+
             position = spawn_pos;
             vel = Vector2.Zero;
         }
@@ -26,9 +37,29 @@ namespace MohawkGame2D
         {
             FixedUpdate(deltaTime);
 
-            // Draw after moving so the rectangle matches the new position
-            Draw.FillColor = Color.White;
-            Draw.Rectangle(position.X, position.Y, SIZE, SIZE);
+            // Pick which animation should play
+            Animation? next;
+            if (!Is_Grounded())
+            {
+                next = jump_anim;
+            }
+            else if (vel.X != 0)
+            {
+                next = run_anim;
+            }
+            else
+            {
+                next = idle_anim;
+            }
+            if (next != current_anim)
+            {
+                current_anim = next;
+                current_anim?.Reset();
+            }
+
+            current_anim?.Update(deltaTime);
+            Vector2 draw_pos = new Vector2(position.X - (16 - SIZE) / 2, position.Y - (16 - SIZE));
+            current_anim?.Draw(draw_pos);
 
             // Temporary floor line
             Draw.LineColor = Color.White;
