@@ -31,6 +31,8 @@ namespace MohawkGame2D
 
         public void Setup()
         {
+            AudioManager.Setup();
+            AudioManager.Start_Music();
             Window.SetSize(640, 360);
             Window.SetTitle("Platformer");
             player.Setup(this);
