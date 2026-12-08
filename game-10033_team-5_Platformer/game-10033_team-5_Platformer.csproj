@@ -19,7 +19,6 @@
     <PackageReference Include="Raylib-cs" Version="7.0.1" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Assets\Textures\" />
     <Folder Include="Assets\Sounds\" />
   </ItemGroup>
 </Project>
