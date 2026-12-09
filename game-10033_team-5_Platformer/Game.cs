@@ -13,8 +13,8 @@ namespace MohawkGame2D
         Platform[] platforms =
         {
             // start-pos, end-pos, speed, size
-            new Platform(new Vector2(435, 175), new Vector2(340, 175), 50f, new Vector2(50, 10)),
-            new Platform(new Vector2(160, 175), new Vector2(255, 175), 50f, new Vector2(50, 10)),
+            new Platform(new Vector2(425, 175), new Vector2(340, 175), 50f, new Vector2(50, 10)),
+            new Platform(new Vector2(160, 175), new Vector2(245, 175), 50f, new Vector2(50, 10)),
         };
         Spike[] spikes =
         {
