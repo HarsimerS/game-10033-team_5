@@ -29,6 +29,8 @@ namespace MohawkGame2D
             new Spike(new Vector2(370, 350), new Vector2(400, 350), new Vector2(385, 325)),
             new Spike(new Vector2(400, 350), new Vector2(430, 350), new Vector2(415, 325)),
             new Spike(new Vector2(430, 350), new Vector2(460, 350), new Vector2(445, 325)),
+            new Spike(new Vector2(490, 350), new Vector2(520, 350), new Vector2(505, 325)),
+            new Spike(new Vector2(520, 350), new Vector2(550, 350), new Vector2(535, 325)),
 
             new Spike(new Vector2(130, 240), new Vector2(160, 240), new Vector2(145, 215)),
             new Spike(new Vector2(160, 240), new Vector2(190, 240), new Vector2(175, 215)),
