@@ -17,7 +17,7 @@ namespace MohawkGame2D
         public float jump_force = 350f;
         bool isGrounded = false;
         public Vector2 vel = new Vector2(0f, 0f); // The current velocity of the player
-
+        bool facing_left = false;
         Animation? idle_anim;
         Animation? run_anim;
         Animation? jump_anim;
@@ -65,7 +65,15 @@ namespace MohawkGame2D
 
             current_anim?.Update(deltaTime);
             Vector2 draw_pos = new Vector2(position.X - (16 - SIZE) / 2, position.Y - (16 - SIZE));
-            current_anim?.Draw(draw_pos);
+            if (vel.X < 0)
+            {
+                facing_left = true;
+            }
+            else if (vel.X > 0)
+            {
+                facing_left = false;
+            }
+            current_anim?.Draw(draw_pos, facing_left);
         }
         // Physics calculations
         void FixedUpdate(float deltaTime)

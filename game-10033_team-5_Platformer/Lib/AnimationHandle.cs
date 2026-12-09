@@ -39,10 +39,14 @@ namespace MohawkGame2D
             }
         }
 
-        public void Draw(Vector2 position)
+        public void Draw(Vector2 position, bool flip = false)
         {
-            Vector2 frame_pos = new Vector2(current_frame * frame_size.X, 0);
-            Graphics.DrawSubset(sheet, position, frame_pos, frame_size);
+            float source_width = flip ? -frame_size.X : frame_size.X;
+
+            Raylib_cs.Rectangle source = new Raylib_cs.Rectangle(current_frame * frame_size.X, 0, source_width, frame_size.Y);
+            Raylib_cs.Rectangle dest = new Raylib_cs.Rectangle(position.X, position.Y, frame_size.X, frame_size.Y);
+
+            Raylib_cs.Raylib.DrawTexturePro(sheet, source, dest, Vector2.Zero, 0, Graphics.Tint);
         }
 
         // Start from frame 0 (use when switching animations)
