@@ -64,8 +64,8 @@ namespace MohawkGame2D
             new Walls(50, 160, 50, 10),
             new Walls(0, 120, 50, 10),
             new Walls(50, 80, 150, 10),
-            new Walls(290, 80, 75, 10),
-            new Walls(450, 80, 190, 10),
+            new Walls(300, 80, 65, 10),
+            new Walls(465, 80, 175, 10),
         };
 
         public void Setup()
