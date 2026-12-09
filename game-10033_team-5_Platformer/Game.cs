@@ -60,7 +60,7 @@ namespace MohawkGame2D
             new Walls(460, 310, 30, 40),
             new Walls(550, 290, 100, 100),
             new Walls(600, 250, 100, 100),
-            new Walls(490, 210, 30, 30),
+            new Walls(490, 200, 30, 40),
             new Walls(0, 240, 550, 10),
             new Walls(0, 200, 50, 10),
             new Walls(50, 160, 50, 10),
