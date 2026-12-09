@@ -40,6 +40,7 @@ namespace MohawkGame2D
             if (PlayerControls.Get_Jump())
             {
                 Jump();
+                AudioManager.Play_Jump();
             }
             FixedUpdate(deltaTime);
 
@@ -162,6 +163,7 @@ namespace MohawkGame2D
             {
                 vel.X += move_input * x_accel * deltaTime;
                 vel.X = Math.Clamp(vel.X, -MAX_X_FORCE, MAX_X_FORCE);
+                AudioManager.Play_Move();
             }
             else
             {
