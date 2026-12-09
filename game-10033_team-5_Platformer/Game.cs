@@ -8,7 +8,7 @@ namespace MohawkGame2D
     public class Game // Game is treated as the "Level Builder"
     {
         // Spawn position of the player once game starts
-        Player player = new Player(new Vector2(320, 180));
+        Player player = new Player(new Vector2(40, 300));
 
         Platform[] platforms =
         {
@@ -19,14 +19,53 @@ namespace MohawkGame2D
         {
             // point1, point2, point3, color
             // each new line is another spike
-            new Spike(new Vector2(170, 300), new Vector2(180, 285), new Vector2(190, 300)),
+            new Spike(new Vector2(130, 350), new Vector2(160, 350), new Vector2(145, 325)),
+            new Spike(new Vector2(160, 350), new Vector2(190, 350), new Vector2(175, 325)),
+            new Spike(new Vector2(190, 350), new Vector2(220, 350), new Vector2(205, 325)),
+            new Spike(new Vector2(250, 350), new Vector2(280, 350), new Vector2(265, 325)),
+            new Spike(new Vector2(280, 350), new Vector2(310, 350), new Vector2(295, 325)),
+            new Spike(new Vector2(310, 350), new Vector2(340, 350), new Vector2(325, 325)),
+            new Spike(new Vector2(370, 350), new Vector2(400, 350), new Vector2(385, 325)),
+            new Spike(new Vector2(400, 350), new Vector2(430, 350), new Vector2(415, 325)),
+            new Spike(new Vector2(430, 350), new Vector2(460, 350), new Vector2(445, 325)),
+
+            new Spike(new Vector2(130, 240), new Vector2(160, 240), new Vector2(145, 215)),
+            new Spike(new Vector2(160, 240), new Vector2(190, 240), new Vector2(175, 215)),
+            new Spike(new Vector2(190, 240), new Vector2(220, 240), new Vector2(205, 215)),
+            new Spike(new Vector2(220, 240), new Vector2(250, 240), new Vector2(235, 215)),
+            new Spike(new Vector2(250, 240), new Vector2(280, 240), new Vector2(265, 215)),
+            new Spike(new Vector2(280, 240), new Vector2(310, 240), new Vector2(295, 215)),
+            new Spike(new Vector2(310, 240), new Vector2(340, 240), new Vector2(325, 215)),
+            new Spike(new Vector2(340, 240), new Vector2(370, 240), new Vector2(355, 215)),
+            new Spike(new Vector2(370, 240), new Vector2(400, 240), new Vector2(385, 215)),
+            new Spike(new Vector2(400, 240), new Vector2(430, 240), new Vector2(415, 215)),
+            new Spike(new Vector2(430, 240), new Vector2(460, 240), new Vector2(445, 215)),
+            new Spike(new Vector2(460, 240), new Vector2(490, 240), new Vector2(475, 215)),
         };
         Walls[] walls =
         {
             // x-position, y-position, width, height, wall-color
             // consider the position to be the top left corner of the rectangle
             // each new line is another wall
-            new Walls(160, 300, 200, 50),
+            new Walls(-10, 0, 10, 360),
+            new Walls(640, 0, 10, 360),
+            new Walls(0, -10, 640, 10),
+            new Walls(0, 350, 640, 10),
+            new Walls(100, 320, 30, 30),
+            new Walls(220, 320, 30, 30),
+            new Walls(340, 320, 30, 30),
+            new Walls(460, 320, 30, 30),
+            new Walls(550, 290, 100, 100),
+            new Walls(600, 250, 100, 100),
+            new Walls(490, 210, 30, 30),
+            new Walls(0, 240, 550, 10),
+            new Walls(0, 200, 50, 10),
+            new Walls(50, 160, 50, 10),
+            new Walls(0, 120, 50, 10),
+            new Walls(50, 80, 150, 10),
+            new Walls(275, 80, 50, 10),
+            new Walls(325, 80, 50, 10),
+            new Walls(450, 80, 190, 10),
         };
 
         public void Setup()
